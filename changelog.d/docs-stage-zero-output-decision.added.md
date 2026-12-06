@@ -1,1 +1,0 @@
-- Document the Stage 0 evidence format decision and when to revisit it.
