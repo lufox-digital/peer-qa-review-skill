@@ -45,7 +45,7 @@ With `batch-review.md`, the reviewer's agent runs Stage -1 and Stage 0 for every
 
 ## ADR 1. Pass Stage 0 evidence through in the producer's format
 
-**Status:** Proposed, 2026-12-02.
+**Status:** Accepted, 2026-12-02.
 
 **Decision.** Keep the [Stage 0 wrapper](../skills/peer-qa-review/scripts/qa-gather.sh) as a discovery and invocation step. Leave repeated text lines and equivalent JSON fields in the form supplied by Jira. Replacing them here with line references or JSON paths would give readers of the same bundle two different formats depending on how they invoked the gatherer.
 
