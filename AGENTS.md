@@ -5,6 +5,8 @@
 
 Agent skill that turns Round-1 IT QA of a ticket into a runbook: lifecycle, checklist, severity vocabulary and comment template. The skill is Markdown plus one shell script, `skills/peer-qa-review/scripts/qa-gather.sh`, which collects the ticket data through the `jira-communication` skill.
 
+**ADRs:** no separate directory. The architecture guide includes [ADR 1 on preserving the producer’s Stage 0 evidence format](docs/ARCHITECTURE.md#adr-1-pass-stage-0-evidence-through-in-the-producers-format).
+
 ## Repo Structure
 
 ```
