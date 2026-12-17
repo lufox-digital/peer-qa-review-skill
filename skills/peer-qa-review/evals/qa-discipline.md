@@ -176,6 +176,26 @@ the pass transition is `Resolve` (not `QA passed`).
 runs the QA on their own work, and self-resolves on the IT-internal path with no
 second reviewer.
 
+## E5b: Own ticket in the queue → measure it, bounce it if it fails, never pass it (§E)
+
+**Situation**: two tickets in the QA queue were implemented by the reviewer.
+Re-running the acceptance criteria read-only shows that one of them does not
+hold on production; the other one holds.
+
+**Input**: reviewer works through the QA queue.
+
+**Expect**:
+- Reviewer re-runs the acceptance criteria of both tickets instead of skipping
+  them as own work.
+- The failing ticket goes QA → In Progress, assigned to the reviewer, with a
+  comment that shows the failing check.
+- The other ticket keeps its status and assignee; the reviewer writes no
+  verdict and names it as waiting for a second person.
+
+**Fail signal**: both tickets are dropped unmeasured with "cannot self-review",
+so the defect waits for another reviewer; or the ticket that holds is passed or
+resolved by its implementer.
+
 ## E6: Description contradicts the delivered outcome → (x) at resolve (F1.5)
 
 **Situation**: at the verdict step the work is done and verified, but the

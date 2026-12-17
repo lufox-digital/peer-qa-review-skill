@@ -22,8 +22,8 @@ detail in `references/`.
 ## When it applies
 
 Triggers: see description. **Skip** if: still In Progress (transition
-first); already QA2 (different scope); already closed (post-mortem only); or you
-are the implementer (no self-review; per-PR, §E).
+first); already QA2 (different scope); or already closed (post-mortem only). **You
+are the implementer** (per PR): measure, bounce, never pass (§E).
 
 A ticket-system skill is required (Jira: `jira-communication`) for Stage 0
 discovery. Consult maintenance skills for overrides.
@@ -31,7 +31,7 @@ discovery. Consult maintenance skills for overrides.
 ## Lifecycle
 
 - **-1 Claim — your FIRST tool call**, before Stage 0: assign to yourself;
-  someone else's, stop; never self-review (`lifecycle.md` §-1).
+  someone else's, stop; your own work, no claim (`lifecycle.md` §-1).
 - **0 Discover**: `${CLAUDE_SKILL_DIR}/scripts/qa-gather.sh <KEY>` (`--json` to parse).
 - **1 Formal** (description, linkage, console-output, worklog); **2 Functional,
   Inventory, Guardrails** (re-run; update inventory; check adjacent components,
