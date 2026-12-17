@@ -57,7 +57,7 @@ You cannot pass your own work. The first-person bias is too strong; even with di
 **You can still find it broken.** The bias makes a pass worthless, not a failure: a check that fails does so whoever runs it. So do not skip your own tickets in the queue. Re-run their acceptance criteria read-only, and then:
 
 - **Something fails**: bounce the ticket yourself (QA → In Progress, assigned to you) with a comment that shows the failing check. Nobody else has to find it first.
-- **Nothing fails**: leave status and assignee as they are, and do not write a verdict. Post what you measured only if it saves the second reviewer work, and say that it comes from the implementer and is no review.
+- **Nothing fails**: leave status and assignee as they are, and do not write a verdict. If you claimed the ticket before you noticed that the work is yours, remove your assignment again, so that a second reviewer finds it in the queue. Post what you measured only if it saves the second reviewer work, and say that it comes from the implementer and is no review.
 
 **First, detect it: do not rely on the assignee.** On a team queue the ticket is worked while *Unassigned* and only self-assigned at QA time, so "not assigned to me" fires too late, or never: it never reveals that *you* did the work. Decide from **authorship**, using the Stage-0 bundle:
 
