@@ -1,0 +1,1 @@
+- An implementer who meets an own ticket in the QA queue re-runs its acceptance criteria read-only and bounces it when one fails, instead of dropping it unmeasured. Passing or resolving own work stays forbidden (§E).

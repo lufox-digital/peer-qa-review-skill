@@ -52,7 +52,12 @@ After QA passes, where does the ticket go next?
 
 ## E. Reviewer is also implementer
 
-You cannot review your own work. The first-person bias is too strong; even with discipline, you'll miss things.
+You cannot pass your own work. The first-person bias is too strong; even with discipline, you'll miss things.
+
+**You can still find it broken.** The bias makes a pass worthless, not a failure: a check that fails does so whoever runs it. So do not skip your own tickets in the queue. Re-run their acceptance criteria read-only, and then:
+
+- **Something fails**: bounce the ticket yourself (QA → In Progress, assigned to you) with a comment that shows the failing check. Nobody else has to find it first.
+- **Nothing fails**: leave the ticket in QA and do not write a verdict. If it is assigned to you, from the implementation or because you claimed it before you noticed, remove the assignment: a second reviewer stops at a ticket that somebody else holds (`lifecycle.md` §-1). Post what you measured only if it saves the second reviewer work, and say that it comes from the implementer and is no review.
 
 **First, detect it: do not rely on the assignee.** On a team queue the ticket is worked while *Unassigned* and only self-assigned at QA time, so "not assigned to me" fires too late, or never: it never reveals that *you* did the work. Decide from **authorship**, using the Stage-0 bundle:
 

@@ -15,7 +15,7 @@ Fan-out pays off from roughly **six tickets** upwards — and from **any** numbe
 
 ### 1. Stage -1 for the whole batch, in one loop
 
-Claim **every** ticket first, before any agent starts. The claim is the reviewer's: the reviewer's account is the assignee, not an agent identity, and the same Stage -1 table applies per ticket (someone else's → drop it from the batch; own implementation → drop it, §E). A ticket claimed only after an agent has reported is a ticket another reviewer may already have picked up in the meantime.
+Claim **every** ticket first, before any agent starts. The claim is the reviewer's: the reviewer's account is the assignee, not an agent identity, and the same Stage -1 table applies per ticket (someone else's → drop it from the batch; own implementation → no claim and no pass; measure it read-only and bounce it if it fails, §E). A ticket claimed only after an agent has reported is a ticket another reviewer may already have picked up in the meantime.
 
 ### 2. Stage 0 for the whole batch, into files
 
