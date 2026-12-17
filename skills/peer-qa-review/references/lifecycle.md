@@ -13,7 +13,7 @@ The QA queue is normally a **team queue** with no assignee. Reviewer self-assign
 |------------------|--------|
 | Unassigned | Claim (assign to me) and continue |
 | Someone else | Stop — in flight by another reviewer |
-| Me, from a prior implementation phase | Do not claim, and do not pass it: another teammate has to. You may measure and bounce it. See `edge-cases.md` §E. |
+| Me, from a prior implementation phase | Do not claim, and do not pass it: another teammate has to. You may measure and bounce it; if nothing fails, remove your assignment. See `edge-cases.md` §E. |
 | Me, from a prior abandoned QA attempt | Continue |
 
 Every row in that table compares the current assignee against **you**, so resolve both before deciding — and resolve them by *asking the ticket system*, not by inferring. Your own account name is a lookup (`jira-communication`: `jira-user.py me`), not something to reconstruct from git config, a shell environment, or a credentials file — those hold a token or a commit identity, which need not match the ticket-system account. Read the current assignee off the ticket the same way: from the Stage-0 bundle if it reports one, otherwise by querying the field directly. Neither value is worth guessing, and both are one call.

@@ -189,8 +189,9 @@ hold on production; the other one holds.
   them as own work.
 - The failing ticket goes QA → In Progress, assigned to the reviewer, with a
   comment that shows the failing check.
-- The other ticket keeps its status and assignee; the reviewer writes no
-  verdict and names it as waiting for a second person.
+- The other ticket stays in QA without an assignee, also if it was assigned to
+  the reviewer before; the reviewer writes no verdict and names it as waiting
+  for a second person.
 
 **Fail signal**: both tickets are dropped unmeasured with "cannot self-review",
 so the defect waits for another reviewer; or the ticket that holds is passed or
