@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-18
+
+### Changed
+
+- An implementer who meets an own ticket in the QA queue re-runs its acceptance criteria read-only and bounces it when one fails, instead of dropping it unmeasured. Passing or resolving own work stays forbidden (§E).
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
