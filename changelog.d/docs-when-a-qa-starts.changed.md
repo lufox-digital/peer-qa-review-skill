@@ -1,0 +1,1 @@
+- A QA starts only when the ticket has the QA status, or when the person who works on it asks for it. A progress comment or a pushed branch is no request. Before that, a hint is fine when it prevents harm or wasted time (`SKILL.md`, When it applies).
