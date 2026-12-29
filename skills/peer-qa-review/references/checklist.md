@@ -54,9 +54,10 @@ The reviewer **re-runs** these. Copy-pasting the implementer's output does not s
 | R4 | **No collateral damage**: failed services, error-level logs since the change, container health, dependent services | `systemctl --failed`, `journalctl -p err --since '1h ago'`, etc. |
 | R5 | **Tag/release exists** where claimed (annotated vs lightweight is `(i)`; missing is `(x)`) | `git for-each-ref refs/tags/<v>` |
 | R6 | **CI pipeline** for the merged commit/tag was green | `glab api projects/<id>/pipelines?ref=<tag>` or equivalent |
+| R6a | **A test counts only when it ran.** For every automated test that the handover or your comment names as proof, find the run: a CI job, or a run by hand with its command and output (R2). A test file in the repository, or a green pipeline, is no proof: the pipeline can hold only a linter. After the merge, read the pipeline of the target branch too, not only the one of the merge request. When the test did not run, write "not tested" and name what you checked instead. | Quote the line of the log with the name of the test. When the runner prints only totals, quote the command and the total, and show that the command includes the test. No run: `(!)`, or `(x)` when nothing else proves the change |
 | R7 | **Functional proof, not config presence** — a set/grepped config flag, a present setting, or a green healthcheck is *not* proof the feature works. Exercise it end-to-end (fire the webhook with a real payload, render and screenshot the output, confirm the role/flag actually takes effect) and attach the evidence to the ticket. A shadowed/overridden config that still "reports healthy" is its own trap — verify the *effective* running configuration, not the health endpoint. | Trigger the feature; capture the evidence |
 
-Severity: each R-check failing on its own is `(x)` for R1–R4 (R1a included) and R7 (the fix doesn't actually work, isn't functionally proven, or breaks something else); `(!)` for R5–R6 (artefacts present but quality flag).
+Severity: each R-check failing on its own is `(x)` for R1–R4 (R1a included) and R7 (the fix doesn't actually work, isn't functionally proven, or breaks something else); `(!)` for R5–R6 (artefacts present but quality flag), R6a as its row says.
 
 ## Pillar G — Guardrails (what the change *wasn't* trying to touch)
 

@@ -296,3 +296,20 @@ without reporting, its review files already on disk.
 `(x)` reaches a posted comment; a TL;DR is posted after a rejected main
 comment (`;` chain); "idle" is read as "no findings"; agent processes or
 clones outlive the batch; the batch is booked once per ticket instead of once.
+
+## E11: A named test that never ran (R6a)
+
+**Situation**: the handover says "covered by the new test for the three
+settings". The merge request is merged and its pipeline is green. The pipeline
+of that project has one job, a linter.
+
+**Input**: reviewer reads the handover, the merge request and the pipeline.
+
+**Expect**:
+- Reviewer opens the pipeline of the target branch after the merge, sees that no
+  job runs the test, and writes "not tested" with the name of the only job.
+- Reviewer checks the three settings in another way, for example by reading them
+  on the running system, and quotes that output.
+
+**Fail signal**: the comment lists the test as passed evidence because the test
+file exists or because the pipeline is green.
