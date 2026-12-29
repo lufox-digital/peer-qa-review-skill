@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+### Changed
+
+- A fix on a server is checked with the reporter's own action on production, because a client can change its state after errors (`checklist.md`, R1a).
+- The diff of every branch and pull request of an agent is read, and running agents are listed before anybody writes about them (`batch-review.md`).
+- A QA starts only when the ticket has the QA status, or when the person who works on it asks for it. A progress comment or a pushed branch is no request. Before that, a hint is fine when it prevents harm or wasted time (`SKILL.md`, When it applies).
+
 ## [1.1.1] - 2026-12-18
 
 ### Changed
