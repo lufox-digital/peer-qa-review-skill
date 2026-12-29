@@ -21,9 +21,19 @@ detail in `references/`.
 
 ## When it applies
 
-Triggers: see description. **Skip** if: still In Progress (transition
-first); already QA2 (different scope); or already closed (post-mortem only). **You
-are the implementer** (per PR): measure, bounce, never pass (§E).
+A QA starts only when the ticket has the QA status, or when the person who works
+on it asks for it. A progress comment, a pushed branch or "script prepared" is no
+request. When the person asks and the ticket is still In Progress, it moves to QA
+first, where its workflow has that status.
+
+Before that, a comment is fine when it prevents harm or saves the person wasted
+time or resources, for example when the next step is hard to undo and rests on an
+error. Be careful with it: name only the points that matter before that step, as a
+hint. It is no QA: no list of small findings, no verdict, no demand. The person
+decides, and everything else waits for the QA.
+
+**Skip** also if: already QA2 (different scope); or already closed (post-mortem
+only). **You are the implementer** (per PR): measure, bounce, never pass (§E).
 
 A ticket-system skill is required (Jira: `jira-communication`) for Stage 0
 discovery. Consult maintenance skills for overrides.
