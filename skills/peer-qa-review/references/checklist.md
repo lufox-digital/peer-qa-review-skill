@@ -48,6 +48,7 @@ The reviewer **re-runs** these. Copy-pasting the implementer's output does not s
 | # | Check | How |
 |---|-------|-----|
 | R1 | **Re-run the failing scenario** from the original report. Does it now succeed? | Per ticket. Capture fresh output. |
+| R1a | **After a fix on a server, repeat the reporter's own action** on production: ask the reporter to do it with their own client. Never use their account yourself. Your own client never saw the errors, so its success proves nothing. A client that got errors often changed its own state: a replaced token, a sync that is off, a lock before the next try. The fix on the server does not undo this. | Read what the client does after an error, then ask the reporter to run the action. When their answer is still open, say so in the comment. |
 | R2 | **Re-run the implementer's verification commands**, capture fresh `{code}` blocks for the QA comment | Don't trust stale output |
 | R3 | **Idempotence** for IaC / config-mgmt: a re-run applies cleanly with `changed=0` (or, if not, the diff is explicable) | Ansible: `ansible-playbook --diff`; Terraform: `tofu plan` |
 | R4 | **No collateral damage**: failed services, error-level logs since the change, container health, dependent services | `systemctl --failed`, `journalctl -p err --since '1h ago'`, etc. |

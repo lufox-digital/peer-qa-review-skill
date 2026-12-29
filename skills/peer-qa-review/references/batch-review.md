@@ -46,7 +46,7 @@ Agents cannot settle an open question — they have no instrument to ask the imp
 
 ### 7. "Idle" is not a report
 
-An agent that goes idle without reporting has not failed and has not passed — read its deliverable files. Agents that hit a session or API limit mid-task skip the report and every cleanup instruction after it, yet the review file and draft comment are usually already on disk. Measure the artefacts, not the status.
+An agent that goes idle without reporting has not failed and has not passed — read its deliverable files. Agents that hit a session or API limit mid-task skip the report and every cleanup instruction after it, yet the review file and draft comment are usually already on disk. Measure the artefacts, not the status. Read the diff of every branch and pull request that it made. Before you write that agents are still running, list them. Outside of a batch, for the review of one small code change: up to about 50 lines need no agent, and an agent that is silent for 15 minutes hangs, so stop it by its id and finish the review yourself. A text that agents follow gets a second reader also when it is short.
 
 ### 8. Main comment first, then the TL;DR, chained with `&&`
 
