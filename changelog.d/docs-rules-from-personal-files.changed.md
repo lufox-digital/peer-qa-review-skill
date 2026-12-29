@@ -1,0 +1,2 @@
+- A fix on a server is checked with the reporter's own action on production, because a client can change its state after errors (`checklist.md`, R1a).
+- The diff of every branch and pull request of an agent is read, and running agents are listed before anybody writes about them (`batch-review.md`).
