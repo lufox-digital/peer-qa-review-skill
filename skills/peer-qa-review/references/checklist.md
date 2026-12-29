@@ -48,7 +48,7 @@ The reviewer **re-runs** these. Copy-pasting the implementer's output does not s
 | # | Check | How |
 |---|-------|-----|
 | R1 | **Re-run the failing scenario** from the original report. Does it now succeed? | Per ticket. Capture fresh output. |
-| R1a | **After a fix on a server, repeat the reporter's own action** on production: ask the reporter to do it with their own client. Never use their account yourself. Your own client never saw the errors, so its success proves nothing. A client that got errors often changed its own state: a replaced token, a sync that is off, a lock before the next try. The fix on the server does not undo this. | Read what the client does after an error, then ask the reporter to run the action. When their answer is still open, say so in the comment. |
+| R1a | **After a fix on a server, repeat the reporter's own action** on production: ask the reporter to do it with their own client. Never use their account yourself. Your own client never saw the errors, so its success proves nothing. A client that got errors often changed its own state: a replaced token, a sync that is off, a lock before the next try. The fix on the server does not undo this. | Read what the client does after an error, then ask the reporter to run the action. While their answer is open, the verdict is not "passed": say in the comment what is missing. Record the answer before you close the review. Without a client on the reporter's side, for example after a failed scheduled job, this check does not apply and R1 is enough. |
 | R2 | **Re-run the implementer's verification commands**, capture fresh `{code}` blocks for the QA comment | Don't trust stale output |
 | R3 | **Idempotence** for IaC / config-mgmt: a re-run applies cleanly with `changed=0` (or, if not, the diff is explicable) | Ansible: `ansible-playbook --diff`; Terraform: `tofu plan` |
 | R4 | **No collateral damage**: failed services, error-level logs since the change, container health, dependent services | `systemctl --failed`, `journalctl -p err --since '1h ago'`, etc. |
@@ -56,7 +56,7 @@ The reviewer **re-runs** these. Copy-pasting the implementer's output does not s
 | R6 | **CI pipeline** for the merged commit/tag was green | `glab api projects/<id>/pipelines?ref=<tag>` or equivalent |
 | R7 | **Functional proof, not config presence** — a set/grepped config flag, a present setting, or a green healthcheck is *not* proof the feature works. Exercise it end-to-end (fire the webhook with a real payload, render and screenshot the output, confirm the role/flag actually takes effect) and attach the evidence to the ticket. A shadowed/overridden config that still "reports healthy" is its own trap — verify the *effective* running configuration, not the health endpoint. | Trigger the feature; capture the evidence |
 
-Severity: each R-check failing on its own is `(x)` for R1–R4 and R7 (the fix doesn't actually work, isn't functionally proven, or breaks something else); `(!)` for R5–R6 (artefacts present but quality flag).
+Severity: each R-check failing on its own is `(x)` for R1–R4 (R1a included) and R7 (the fix doesn't actually work, isn't functionally proven, or breaks something else); `(!)` for R5–R6 (artefacts present but quality flag).
 
 ## Pillar G — Guardrails (what the change *wasn't* trying to touch)
 
