@@ -23,7 +23,8 @@ detail in `references/`.
 
 A QA starts only when the ticket has the QA status, or when the person who works
 on it asks for it. A progress comment, a pushed branch or "script prepared" is no
-request.
+request. When the person asks and the ticket is still In Progress, it moves to QA
+first, where its workflow has that status.
 
 Before that, a comment is fine when it prevents harm or saves the person wasted
 time or resources, for example when the next step is hard to undo and rests on an
